@@ -1,4 +1,4 @@
-# Basketball Scorecard
+# Basketball Scoreboard
 
 ## Screenshot
 
