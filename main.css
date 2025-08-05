@@ -1,0 +1,576 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Colors */
+    --off-white: #eeeeee;
+    --body-bg: #2a2a2a;
+    --main-bg-color: #1B244A;
+    --black-bg-color: #080001;
+    --small-sq-border: #9AABD8;
+    --number-red: #F94F6D;
+    --timer-red: #ff0000;
+    --home-red: #cc0000;
+    --guest-brown: #8B4513;
+}
+
+@font-face {
+    src: url("CursedTimerUlil-Aznm.ttf");
+    font-family: cursed;
+}
+
+body {
+    font-family: Verdana, sans-serif;
+    background-color: var(--body-bg);
+}
+
+.main-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.scoreboard-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1200px;
+    height: auto;
+    background: var(--main-bg-color);
+    border-radius: 16px;
+    border: 10px solid white;
+    overflow: hidden;
+}
+
+/* Timer Section */
+.timer-section {
+    background: var(--timer-red);
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom: 3px solid white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.timer-display {
+    font-family: cursed, sans-serif;
+    font-size: 4rem;
+    color: white;
+    font-weight: bold;
+    flex: 1;
+    text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .scoreboard-container {
+        max-width: 95%;
+        border-width: 8px;
+    }
+    
+    .timer-display {
+        font-size: 3rem;
+    }
+    
+    .team-score {
+        font-size: 3rem;
+        padding: 8px 16px;
+    }
+    
+    .team-logo img {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .quarter-number {
+        font-size: 1.5rem;
+    }
+    
+    .timer-btn {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+    
+    .scoring-controls {
+        padding: 30px 15px;
+    }
+    
+    .score-btn {
+        padding: 8px 12px;
+        font-size: 1rem;
+    }
+    
+    .basketball-image {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .player-row {
+        padding: 6px 10px;
+    }
+    
+    .jersey-number {
+        font-size: 1rem;
+        min-width: 25px;
+    }
+    
+    .player-name {
+        font-size: 0.8rem;
+    }
+    
+    .player-score {
+        font-size: 1.2rem;
+        min-width: 35px;
+    }
+    
+    .foul-circle {
+        width: 10px;
+        height: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-container {
+        padding: 10px;
+    }
+    
+    .scoreboard-container {
+        max-width: 98%;
+        border-width: 6px;
+        border-radius: 12px;
+    }
+    
+    .timer-section {
+        padding: 20px 15px;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .timer-display {
+        font-size: 2.5rem;
+        order: 2;
+    }
+    
+    .timer-controls {
+        order: 1;
+        gap: 8px;
+    }
+    
+    .quarter-display {
+        order: 3;
+    }
+    
+    .team-score {
+        font-size: 2.5rem;
+        padding: 6px 12px;
+    }
+    
+    .team-logo img {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .quarter-number {
+        font-size: 1.2rem;
+    }
+    
+    .quarter-label {
+        font-size: 0.7rem;
+    }
+    
+    .timer-btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+    
+    .teams-section {
+        flex-direction: column;
+    }
+    
+    .home-team {
+        border-right: none;
+        border-bottom: 3px solid white;
+    }
+    
+    .scoring-controls {
+        padding: 20px 10px;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .home-controls, .guest-controls {
+        gap: 8px;
+    }
+    
+    .score-btn {
+        padding: 6px 10px;
+        font-size: 0.9rem;
+    }
+    
+    .basketball-center {
+        padding: 10px;
+    }
+    
+    .basketball-image {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .players-panel {
+        padding: 15px;
+    }
+    
+    .player-row {
+        padding: 5px 8px;
+    }
+    
+    .jersey-number {
+        font-size: 0.9rem;
+        min-width: 20px;
+    }
+    
+    .player-name {
+        font-size: 0.7rem;
+    }
+    
+    .player-score {
+        font-size: 1rem;
+        min-width: 30px;
+    }
+    
+    .foul-circle {
+        width: 8px;
+        height: 8px;
+    }
+    
+    .fouls-indicator {
+        gap: 1px;
+        margin: 0 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-container {
+        padding: 5px;
+    }
+    
+    .scoreboard-container {
+        max-width: 100%;
+        border-width: 4px;
+        border-radius: 8px;
+    }
+    
+    .timer-section {
+        padding: 15px 10px;
+        gap: 10px;
+    }
+    
+    .timer-display {
+        font-size: 2rem;
+    }
+    
+    .team-score {
+        font-size: 2rem;
+        padding: 4px 8px;
+    }
+    
+    .team-logo img {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .quarter-number {
+        font-size: 1rem;
+    }
+    
+    .quarter-label {
+        font-size: 0.6rem;
+    }
+    
+    .timer-btn {
+        padding: 4px 8px;
+        font-size: 0.7rem;
+    }
+    
+    .scoring-controls {
+        padding: 15px 8px;
+        gap: 10px;
+    }
+    
+    .score-btn {
+        padding: 4px 8px;
+        font-size: 0.8rem;
+    }
+    
+    .basketball-image {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .players-panel {
+        padding: 10px;
+    }
+    
+    .player-row {
+        padding: 4px 6px;
+    }
+    
+    .jersey-number {
+        font-size: 0.8rem;
+        min-width: 18px;
+    }
+    
+    .player-name {
+        font-size: 0.6rem;
+    }
+    
+    .player-score {
+        font-size: 0.9rem;
+        min-width: 25px;
+    }
+    
+    .foul-circle {
+        width: 6px;
+        height: 6px;
+    }
+    
+    .fouls-indicator {
+        gap: 1px;
+        margin: 0 3px;
+    }
+}
+
+.timer-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.timer-btn {
+    background: white;
+    color: var(--timer-red);
+    border: 2px solid white;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-family: cursed, sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.timer-btn:hover:not(:disabled) {
+    background: var(--timer-red);
+    color: white;
+}
+
+.timer-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.quarter-display {
+    text-align: center;
+    color: white;
+}
+
+.quarter-label {
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.quarter-number {
+    font-family: cursed, sans-serif;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* Teams Section */
+.teams-section {
+    display: flex;
+    flex: 1;
+}
+
+.team-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.home-team {
+    background: var(--home-red);
+    border-right: 3px solid white;
+}
+
+.guest-team {
+    background: var(--guest-brown);
+}
+
+.team-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    border-bottom: 3px solid white;
+}
+
+.team-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.team-logo img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.5));
+}
+
+.team-score {
+    font-family: cursed, sans-serif;
+    font-size: 4rem;
+    color: white;
+    font-weight: bold;
+    background: rgba(0,0,0,0.3);
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 2px solid white;
+}
+
+/* Players Panel */
+.players-panel {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.player-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.player-row {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.1);
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 10px;
+}
+
+.jersey-number {
+    font-family: cursed, sans-serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    min-width: 30px;
+}
+
+.player-name {
+    font-size: 0.9rem;
+    color: white;
+    flex: 1;
+}
+
+.fouls-indicator {
+    display: flex;
+    gap: 2px;
+    margin: 0 10px;
+}
+
+.foul-circle {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid white;
+}
+
+.foul-circle.filled {
+    background: white;
+}
+
+.player-score {
+    font-family: cursed, sans-serif;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    min-width: 40px;
+    text-align: right;
+}
+
+/* Scoring Controls */
+.scoring-controls {
+    display: flex;
+    background: #333;
+    padding: 40px 15px;
+    gap: 20px;
+    border-top: 3px solid white;
+}
+
+.home-controls, .guest-controls {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.basketball-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+}
+
+.basketball-image {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+}
+
+.score-btn {
+    background: var(--small-sq-border);
+    color: white;
+    border: 2px solid white;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-family: cursed, sans-serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.score-btn:hover {
+    background: white;
+    color: var(--main-bg-color);
+    transform: scale(1.05);
+}
+
+/* Winner highlighting animations */
+@keyframes winnerPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.winner-highlight {
+    animation: winnerPulse 0.6s ease-in-out;
+}
+
